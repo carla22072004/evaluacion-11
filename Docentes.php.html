@@ -1,0 +1,84 @@
+<html>
+<head>
+<title>Docentes.php</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #7a7e85;}
+.s5 { color: #9876aa;}
+.s6 { color: #6aab73;}
+.ln { color: #4b5059; font-weight: normal; font-style: normal; }
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Docentes.php</font>
+</center></td></tr></table>
+<pre><a name="l1"><span class="ln">1    </span></a><span class="s0">&lt;?php</span>
+<a name="l2"><span class="ln">2    </span></a><span class="s0">declare</span><span class="s2">(strict_types=</span><span class="s3">1</span><span class="s2">);</span>
+<a name="l3"><span class="ln">3    </span></a>
+<a name="l4"><span class="ln">4    </span></a><span class="s4">// 1. Verificar método POST</span>
+<a name="l5"><span class="ln">5    </span></a><span class="s0">if </span><span class="s2">(</span><span class="s5">$_SERVER</span><span class="s2">[</span><span class="s6">'REQUEST_METHOD'</span><span class="s2">] !== </span><span class="s6">'POST'</span><span class="s2">) {</span>
+<a name="l6"><span class="ln">6    </span></a>    <span class="s2">http_response_code(</span><span class="s3">405</span><span class="s2">);</span>
+<a name="l7"><span class="ln">7    </span></a>    <span class="s0">die</span><span class="s2">(</span><span class="s6">'Método no permitido. Use el formulario correspondiente.'</span><span class="s2">);</span>
+<a name="l8"><span class="ln">8    </span></a><span class="s2">}</span>
+<a name="l9"><span class="ln">9    </span></a>
+<a name="l10"><span class="ln">10   </span></a><span class="s5">$errores </span><span class="s2">= [];</span>
+<a name="l11"><span class="ln">11   </span></a><span class="s5">$datos </span><span class="s2">= [];</span>
+<a name="l12"><span class="ln">12   </span></a>
+<a name="l13"><span class="ln">13   </span></a><span class="s4">// 2. Leer y validar con filter_input()</span>
+<a name="l14"><span class="ln">14   </span></a>
+<a name="l15"><span class="ln">15   </span></a><span class="s4">// --- Cédula: ingresar  los 10 dijitos de la cedula para verificar materias disponibles  ---</span>
+<a name="l16"><span class="ln">16   </span></a><span class="s5">$cedula </span><span class="s2">= filter_input(INPUT_POST, </span><span class="s6">'cedula'</span><span class="s2">, FILTER_VALIDATE_REGEXP, [</span>
+<a name="l17"><span class="ln">17   </span></a>    <span class="s6">'options' </span><span class="s2">=&gt; [</span><span class="s6">'regexp' </span><span class="s2">=&gt; </span><span class="s6">'/^[0-9]{10}$/'</span><span class="s2">]</span>
+<a name="l18"><span class="ln">18   </span></a><span class="s2">]);</span>
+<a name="l19"><span class="ln">19   </span></a><span class="s0">if </span><span class="s2">(</span><span class="s5">$cedula </span><span class="s2">=== false || </span><span class="s5">$cedula </span><span class="s2">=== null) {</span>
+<a name="l20"><span class="ln">20   </span></a>    <span class="s5">$errores</span><span class="s2">[</span><span class="s6">'cedula'</span><span class="s2">] = </span><span class="s6">'la cedula debe contener los 10 digitros de la cedula .'</span><span class="s2">;</span>
+<a name="l21"><span class="ln">21   </span></a><span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+<a name="l22"><span class="ln">22   </span></a>    <span class="s5">$datos</span><span class="s2">[</span><span class="s6">'cedula'</span><span class="s2">] = </span><span class="s5">$cedula</span><span class="s2">;</span>
+<a name="l23"><span class="ln">23   </span></a><span class="s2">}</span>
+<a name="l24"><span class="ln">24   </span></a>
+<a name="l25"><span class="ln">25   </span></a><span class="s4">// --- Nombre completo  del estudiante s---</span>
+<a name="l26"><span class="ln">26   </span></a><span class="s5">$nombre </span><span class="s2">= filter_input(INPUT_POST, </span><span class="s6">'nombre'</span><span class="s2">, FILTER_SANITIZE_FULL_SPECIAL_CHARS);</span>
+<a name="l27"><span class="ln">27   </span></a><span class="s0">if </span><span class="s2">(</span><span class="s0">empty</span><span class="s2">(</span><span class="s5">$nombre</span><span class="s2">) || strlen(</span><span class="s5">$nombre</span><span class="s2">) &lt; </span><span class="s3">3</span><span class="s2">) {</span>
+<a name="l28"><span class="ln">28   </span></a>    <span class="s5">$errores</span><span class="s2">[</span><span class="s6">'nombre'</span><span class="s2">] = </span><span class="s6">'El nombre completo es obligatorio del estudiante para las Materias  (mínimo 3 caracteres).'</span><span class="s2">;</span>
+<a name="l29"><span class="ln">29   </span></a><span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+<a name="l30"><span class="ln">30   </span></a>    <span class="s5">$datos</span><span class="s2">[</span><span class="s6">'nombre'</span><span class="s2">] = </span><span class="s5">$nombre</span><span class="s2">;</span>
+<a name="l31"><span class="ln">31   </span></a><span class="s2">}</span>
+<a name="l32"><span class="ln">32   </span></a>
+<a name="l33"><span class="ln">33   </span></a><span class="s4">// --- Email institucional para verificar la materia ---</span>
+<a name="l34"><span class="ln">34   </span></a><span class="s5">$email </span><span class="s2">= filter_input(INPUT_POST, </span><span class="s6">'email'</span><span class="s2">, FILTER_VALIDATE_EMAIL);</span>
+<a name="l35"><span class="ln">35   </span></a><span class="s0">if </span><span class="s2">(</span><span class="s5">$email </span><span class="s2">=== false || </span><span class="s5">$email </span><span class="s2">=== null) {</span>
+<a name="l36"><span class="ln">36   </span></a>    <span class="s5">$errores</span><span class="s2">[</span><span class="s6">'email'</span><span class="s2">] = </span><span class="s6">'El correo electrónico no es válido.'</span><span class="s2">;</span>
+<a name="l37"><span class="ln">37   </span></a><span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+<a name="l38"><span class="ln">38   </span></a>    <span class="s5">$datos</span><span class="s2">[</span><span class="s6">'email'</span><span class="s2">] = </span><span class="s5">$email</span><span class="s2">;</span>
+<a name="l39"><span class="ln">39   </span></a><span class="s2">}</span>
+<a name="l40"><span class="ln">40   </span></a>
+<a name="l41"><span class="ln">41   </span></a><span class="s4">// --- Tipo de trámite: de materias a conocer ---</span>
+<a name="l42"><span class="ln">42   </span></a><span class="s5">$tramitesValidos </span><span class="s2">= [</span><span class="s6">'universidad '</span><span class="s2">, </span><span class="s6">'Materias a conocer '</span><span class="s2">, </span><span class="s6">'app '</span><span class="s2">, </span><span class="s6">'abs '</span><span class="s2">];</span>
+<a name="l43"><span class="ln">43   </span></a><span class="s5">$tramite </span><span class="s2">= filter_input(INPUT_POST, </span><span class="s6">'tramite'</span><span class="s2">, FILTER_SANITIZE_FULL_SPECIAL_CHARS);</span>
+<a name="l44"><span class="ln">44   </span></a><span class="s0">if </span><span class="s2">(!in_array(</span><span class="s5">$tramite</span><span class="s2">, </span><span class="s5">$tramitesValidos</span><span class="s2">, true)) {</span>
+<a name="l45"><span class="ln">45   </span></a>    <span class="s5">$errores</span><span class="s2">[</span><span class="s6">'tramite'</span><span class="s2">] = </span><span class="s6">'Debe seleccionar una materia valida .'</span><span class="s2">;</span>
+<a name="l46"><span class="ln">46   </span></a><span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+<a name="l47"><span class="ln">47   </span></a>    <span class="s5">$datos</span><span class="s2">[</span><span class="s6">'Materias '</span><span class="s2">] = </span><span class="s5">$tramite</span><span class="s2">;</span>
+<a name="l48"><span class="ln">48   </span></a><span class="s2">}</span>
+<a name="l49"><span class="ln">49   </span></a>
+<a name="l50"><span class="ln">50   </span></a><span class="s4">// --- Descripción: máximo 300 caracteres ---</span>
+<a name="l51"><span class="ln">51   </span></a><span class="s5">$descripcion </span><span class="s2">= filter_input(INPUT_POST, </span><span class="s6">'descripcion de la materia '</span><span class="s2">, FILTER_SANITIZE_FULL_SPECIAL_CHARS);</span>
+<a name="l52"><span class="ln">52   </span></a><span class="s0">if </span><span class="s2">(</span><span class="s0">empty</span><span class="s2">(</span><span class="s5">$descripcion</span><span class="s2">)) {</span>
+<a name="l53"><span class="ln">53   </span></a>    <span class="s5">$errores</span><span class="s2">[</span><span class="s6">'descripcion'</span><span class="s2">] = </span><span class="s6">'La descripción es obligatoria.'</span><span class="s2">;</span>
+<a name="l54"><span class="ln">54   </span></a><span class="s2">} </span><span class="s0">elseif </span><span class="s2">(mb_strlen(</span><span class="s5">$descripcion</span><span class="s2">) &gt; </span><span class="s3">300</span><span class="s2">) {</span>
+<a name="l55"><span class="ln">55   </span></a>    <span class="s5">$errores</span><span class="s2">[</span><span class="s6">'descripcion'</span><span class="s2">] = </span><span class="s6">'La descripción no debe superar los 300 caracteres.'</span><span class="s2">;</span>
+<a name="l56"><span class="ln">56   </span></a><span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+<a name="l57"><span class="ln">57   </span></a>    <span class="s5">$datos</span><span class="s2">[</span><span class="s6">'descripcion'</span><span class="s2">] = </span><span class="s5">$descripcion</span><span class="s2">;</span>
+<a name="l58"><span class="ln">58   </span></a><span class="s2">}</span>
+<a name="l59"><span class="ln">59   </span></a>
+<a name="l60"><span class="ln">60   </span></a>
+<a name="l61"><span class="ln">61   </span></a></pre>
+</body>
+</html>
